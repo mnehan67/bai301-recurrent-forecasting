@@ -46,6 +46,8 @@ The key finding is that **training feedback interacts with architecture**, and a
 | [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | Distinction between original and updated outputs |
 | [`docs/BASELINE_SELECTION.md`](docs/BASELINE_SELECTION.md) | Baseline selection, comparability and limitations |
 | [`environment/requirements-reported.txt`](environment/requirements-reported.txt) | Versions reported from the execution (not a complete environment lockfile) |
+| [`requirements-lock.txt`](requirements-lock.txt) | 62 pinned packages for the final notebook and its Jupyter kernel |
+| [`environment-details.txt`](environment-details.txt) | Python, PyTorch, CUDA, GPU, and driver versions, plus how the environment was captured |
 
 The earlier **Kaggle T4×2** experiment and its logs remain in the historical notebook, configuration, and results folders. Those earlier selected-model scores are **not** interchangeable with the final RTX 5070 Ti results described above.
 
@@ -61,17 +63,29 @@ This audit checks the **342 main rows**, the **60 follow-up rows**, seeds and mo
 
 To reproduce the final experiment, the executed notebook may be restarted and run from a clean Jupyter kernel in a CUDA-capable Python 3.12 environment. The original study was performed on an NVIDIA RTX 5070 Ti (16 GiB), Windows 11, with PyTorch 2.9.1+cu128 and CUDA 12.8. Internet access is needed for the Monash electricity data download. The recorded end-to-end execution took approximately **2.13 hours** on that system; runtime may vary.
 
-For a headless execution with Jupyter installed:
+### Windows setup
 
-```bash
-python -m jupyter nbconvert --to notebook --execute notebooks/BAI301_Final_Submission_EXECUTED.ipynb --output BAI301_RERUN.ipynb --ExecutePreprocessor.timeout=-1
+With 64-bit Python 3.12.10 installed, run these commands in PowerShell from the repository root.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cu128 -r requirements-lock.txt
+.\.venv\Scripts\python.exe -m ipykernel install --user --name bai301-repro --display-name "Python (BAI301)"
+```
+
+Open `notebooks/BAI301_Final_Submission_EXECUTED.ipynb` in Jupyter, select **Python (BAI301)** as the kernel, then choose **Restart Kernel and Run All Cells**.
+
+To run from PowerShell after setup, use the command below. It saves the new output to `notebooks/BAI301_RERUN.ipynb`.
+
+```powershell
+.\.venv\Scripts\jupyter-execute.exe --kernel_name=bai301-repro --timeout=-1 --output=BAI301_RERUN notebooks/BAI301_Final_Submission_EXECUTED.ipynb
 ```
 
 Figure-generation code is included in the executed notebook; the corresponding archived plots appear under `results/final_executed/figures/`. The source data are either generated (Mackey–Glass) or obtained from the original cited public dataset. The repository does **not** redistribute the raw third-party electricity archive.
 
 ### Reproducibility boundary
 
-The final-result CSVs presently preserved here were exported from **displayed notebook tables** and may have reduced numerical precision. The initial full-precision local-run CSV/JSON archive and full environment `pip freeze` were **not** preserved in the published repository at the time of this release. A script for capturing the environment is included in `scripts/capture_environment_windows.bat`. Consequently, the repository documents the completed work and supports a fresh rerun, but does not yet establish exact bitwise reproduction of every figure and reported number.
+The lockfile pins 62 packages selected from a `pip freeze --all` captured after the experiment using the same Python interpreter as the final run. A full package snapshot from before the run is unavailable. The archived CSVs were exported from the notebook’s displayed tables and may contain rounded values. Fresh runs can also produce different ESN scores because the spectral-radius calculation uses an independent random starting point.
 
 ## Interpretation and limitations
 
