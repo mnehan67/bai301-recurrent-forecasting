@@ -1,0 +1,62 @@
+BAI301 final notebook environment
+================================
+
+Notebook = BAI301_Final_Submission.ipynb
+Final run started = 2026-11-27 20:52 UTC+04:00
+Environment captured = 2026-11-28 22:32 UTC+04:00
+Kernel used = Python (BAI301 RTX 5070 Ti), bai301-rtx5070ti
+Environment = project .venv with system site-packages enabled
+Operating system = Windows-11-10.0.26200-SP0
+Python = CPython 3.12.10, 64-bit
+Python build = 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+pip = 25.0.1
+
+GPU and CUDA
+------------
+
+GPU = NVIDIA GeForce RTX 5070 Ti
+PyTorch device = cuda:0
+Compute capability = 12.0 (sm_120)
+GPU memory reported by NVIDIA-SMI = 16303 MiB
+NVIDIA driver = 595.79
+Driver model = WDDM
+PyTorch = 2.9.1+cu128
+CUDA runtime bundled with PyTorch = 12.8
+cuDNN bundled with PyTorch = 9.10.2
+CUDA version supported by the driver, as reported by NVIDIA-SMI = 13.2
+
+Main scientific packages
+------------------------
+
+NumPy = 2.3.5
+SciPy = 1.18.1
+pandas = 3.1.1
+Matplotlib = 3.11.2
+statsmodels = 0.15.0
+IPython = 9.18.1
+ipykernel = 7.4.0
+nbclient = 0.11.0
+nbformat = 5.11.1
+
+Capture scope
+-------------
+
+The lock contains 62 exact pins selected from pip freeze --all run with
+the same Python interpreter as the recorded Jupyter run. It covers the
+notebook's imports, the Jupyter execution tools, and their dependencies for
+this Windows Python environment. The installed metadata for all locked
+packages predates the final run. A full pre-run package snapshot was
+unavailable. The current environment sees 11 inherited base
+Python packages installed or updated after the run outside this dependency
+set.
+
+Recreating the environment
+--------------------------
+
+Use a Windows x64 environment with CPython 3.12.10. The
+pinned PyTorch CUDA build is available through the cu128 wheel index.
+
+    python -m pip install --extra-index-url https://download.pytorch.org/whl/cu128 -r requirements-lock.txt
+
+The ESN spectral-radius calculation uses an independent random start.
+Fresh ESN scores can vary with the same package versions.
