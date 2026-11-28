@@ -1,0 +1,10 @@
+Unnamed: 0_level_0,Unnamed: 1_level_0,Lead 1,Lead 20,Lead 50,Lead 100
+dataset,architecture,Unnamed: 2_level_1,Unnamed: 3_level_1,Unnamed: 4_level_1,Unnamed: 5_level_1
+Electricity,ESN,24289.0095,307703.3632,168803.855,352317.4757
+Electricity,GRU,26673.7929,88393.8842,107821.8762,173616.8725
+Electricity,LSTM,344121.6498,338273.9351,324052.6526,340912.3246
+Electricity,RNN,175041.8311,171088.9454,173897.8417,221789.7307
+Mackey–Glass,ESN,0.0004,0.0015,0.0045,0.0065
+Mackey–Glass,GRU,0.0196,0.0626,0.0865,0.131
+Mackey–Glass,LSTM,0.0972,0.087,0.1662,0.1652
+Mackey–Glass,RNN,0.0778,0.0901,0.1601,0.179

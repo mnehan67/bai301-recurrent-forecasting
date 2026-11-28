@@ -1,0 +1,11 @@
+Unnamed: 0_level_0,Unnamed: 1_level_0,epoch_seconds,peak_gpu_memory_mb
+architecture,tbptt,Unnamed: 2_level_1,Unnamed: 3_level_1
+GRU,20,0.695,34.525
+GRU,50,0.692,36.373
+GRU,full,0.689,48.43
+LSTM,20,0.706,35.948
+LSTM,50,0.689,36.296
+LSTM,full,0.673,46.602
+RNN,20,0.739,32.466
+RNN,50,0.682,37.859
+RNN,full,0.658,51.896

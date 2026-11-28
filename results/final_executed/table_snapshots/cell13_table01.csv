@@ -1,0 +1,11 @@
+Task,Model,Validation-selected setting,Rollout NRMSE,Fit time (s),Peak allocation (MiB)
+Mackey–Glass,Persistence,—,1.5315,—,—
+Mackey–Glass,RNN,"full, never, clip on",0.5686 ± 0.0258,18.27 ± 0.10,51.9 ± 0.0
+Mackey–Glass,LSTM,"full, never, clip on",0.5947 ± 0.0520,19.13 ± 0.46,46.6 ± 0.0
+Mackey–Glass,GRU,"full, scheduled, clip on",0.4180 ± 0.1107,20.75 ± 0.33,48.4 ± 0.0
+Mackey–Glass,ESN,1000 reservoir units,0.0186 ± 0.0031,4.80 ± 0.10,155.7 ± 0.0
+Electricity,Persistence,—,1.3842,—,—
+Electricity,RNN,"full, never, clip on",0.6171 ± 0.0107,19.32 ± 0.36,51.9 ± 0.0
+Electricity,LSTM,"full, never, clip off",1.0590 ± 0.0153,18.76 ± 0.23,46.6 ± 0.0
+Electricity,GRU,"full, always, clip off",0.3587 ± 0.0339,19.73 ± 0.23,48.4 ± 0.0
+Electricity,ESN,500 reservoir units,0.8266 ± 0.4352,2.48 ± 0.02,85.9 ± 0.0

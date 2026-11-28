@@ -1,0 +1,20 @@
+Unnamed: 0_level_0,Unnamed: 1_level_0,Unnamed: 2_level_0,mean,median
+dataset,architecture,forcing,Unnamed: 3_level_1,Unnamed: 4_level_1
+Electricity,GRU,always,0.3827,0.3653
+Electricity,GRU,never,0.7052,0.641
+Electricity,GRU,scheduled,0.5429,0.5355
+Electricity,LSTM,always,1.056,1.0552
+Electricity,LSTM,never,1.0591,1.0546
+Electricity,LSTM,scheduled,1.0561,1.0552
+Electricity,RNN,always,0.6481,0.6279
+Electricity,RNN,never,0.7265,0.6311
+Electricity,RNN,scheduled,0.6343,0.6311
+Mackey–Glass,GRU,always,0.7462,0.7562
+Mackey–Glass,GRU,never,0.6004,0.5818
+Mackey–Glass,GRU,scheduled,0.6326,0.6575
+Mackey–Glass,LSTM,always,0.6373,0.6079
+Mackey–Glass,LSTM,never,0.7797,0.7525
+Mackey–Glass,LSTM,scheduled,0.6484,0.6103
+Mackey–Glass,RNN,always,0.8172,0.8133
+Mackey–Glass,RNN,never,0.6659,0.6098
+Mackey–Glass,RNN,scheduled,0.6531,0.627

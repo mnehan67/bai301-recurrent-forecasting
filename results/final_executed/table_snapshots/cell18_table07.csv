@@ -1,0 +1,8 @@
+Unnamed: 0_level_0,Unnamed: 1_level_0,reached,fits
+dataset,architecture,Unnamed: 2_level_1,Unnamed: 3_level_1
+Electricity,GRU,36,54
+Electricity,LSTM,0,54
+Electricity,RNN,0,54
+Mackey–Glass,GRU,36,54
+Mackey–Glass,LSTM,36,54
+Mackey–Glass,RNN,36,54

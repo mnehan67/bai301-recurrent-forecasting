@@ -1,0 +1,10 @@
+Unnamed: 0_level_0,Unnamed: 1_level_0,Unnamed: 2_level_0,Fits
+dataset,architecture,status,Unnamed: 3_level_1
+Electricity,ESN,ok,9
+Electricity,GRU,ok,54
+Electricity,LSTM,ok,54
+Electricity,RNN,ok,54
+Mackey–Glass,ESN,ok,9
+Mackey–Glass,GRU,ok,54
+Mackey–Glass,LSTM,ok,54
+Mackey–Glass,RNN,ok,54

@@ -1,0 +1,3 @@
+Unnamed: 0,Dataset,Observations,Train windows,Validation windows,Test windows,Train SD
+0,Mackey–Glass,50000,512,48,48,0.22582
+1,Electricity,26304,512,38,38,320195.90786

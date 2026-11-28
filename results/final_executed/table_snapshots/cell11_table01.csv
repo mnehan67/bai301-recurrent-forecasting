@@ -1,0 +1,10 @@
+Factor,Levels
+Task,"Mackey–Glass, hourly electricity"
+Neural architecture,"RNN, LSTM, GRU"
+TBPTT span,"20, 50, full (199)"
+Global gradient clipping,"Off, norm 1.0"
+Observed-value feedback,"Always, scheduled, never"
+Seed,"42, 123, 2026"
+Neural fits,2 × 3 × 3 × 2 × 3 × 3 = 324
+ESN reservoir units,"200, 500, 1,000"
+ESN fits,2 × 3 × 3 = 18

@@ -1,0 +1,7 @@
+Task,Model,Clip off,Clip on
+Mackey–Glass,RNN,314 / 61,332 / 71
+Mackey–Glass,LSTM,238 / 21,256 / 37
+Mackey–Glass,GRU,230 / 9,258 / 31
+Electricity,RNN,696 / 12,682 / 9
+Electricity,LSTM,1 / 0,1 / 0
+Electricity,GRU,282 / 24,279 / 43

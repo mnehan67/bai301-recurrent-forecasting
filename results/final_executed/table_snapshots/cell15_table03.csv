@@ -1,0 +1,13 @@
+Unnamed: 0,Dataset,Architecture,Validation NRMSE mean,Test NRMSE mean,Test NRMSE SD
+0,Electricity,ESN,0.5535,0.5746,0.3955
+1,Electricity,GRU,0.3016,0.3367,0.0485
+2,Electricity,LSTM,0.902,1.0543,0.0126
+3,Electricity,N-HiTS,0.204,0.2311,0.0066
+4,Electricity,PatchTST,0.1966,0.2152,0.0108
+5,Electricity,RNN,0.4892,0.6163,0.0199
+6,Mackey–Glass,ESN,0.0148,0.0193,0.0018
+7,Mackey–Glass,GRU,0.5696,0.4576,0.1277
+8,Mackey–Glass,LSTM,0.5181,0.6115,0.0718
+9,Mackey–Glass,N-HiTS,0.1385,0.1381,0.005
+10,Mackey–Glass,PatchTST,0.119,0.124,0.0087
+11,Mackey–Glass,RNN,0.5494,0.5623,0.0202

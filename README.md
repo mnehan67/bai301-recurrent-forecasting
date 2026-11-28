@@ -1,103 +1,58 @@
-# When Training Protocols Change the Winner
+# Training Protocols and Recurrent Model Rankings in Long-Horizon Forecasting
 
-**BAI301 Option B | Ajman University | Research/reproducibility package**
+**BAI301 — Deep and Reinforcement Learning | Muhammed Nehan Poovan Kulathil & Ahmed Nagi**
 
-**Actual run included:** `notebooks/BAI301_Kaggle_T4x2_EXECUTED.ipynb` is the exact notebook exported after the 342-run Kaggle session, with recorded outputs. The earlier no-output notebook is also preserved as `notebooks/BAI301_Kaggle_T4x2_FULL.ipynb` for a cleaner rerun. The run's **original** 29 MB export is retained as `local_only/Original_Kaggle_Results.zip` in the *downloadable* package but is deliberately ignored by Git so the source electricity archive is not accidentally uploaded. All original result CSVs, run/epoch/tuning logs, four worker logs and 13 exported visualization images are available in the tracked `results/` directory.
+This repository includes the **original Kaggle T4×2 benchmark** and a **later RTX 5070 Ti course submission**. These are distinct executions and **must not be mixed** in tables or figures.
 
-**Windows users:** Follow [WINDOWS_GITHUB_PUSH.md](WINDOWS_GITHUB_PUSH.md) for step-by-step commands from `C:\Users\muham\Downloads\xxxx`.
+## Current final-course release (2026-11-28)
 
-This is a controlled experiment asking whether the apparent best recurrent forecasting model changes when **TBPTT**, **gradient clipping** and **teacher forcing** change. The original full experiment recorded **342 completed runs** over two *univariate* time series, not 342 different datasets.
+Start with [`notebooks/BAI301_Final_Submission_EXECUTED.ipynb`](notebooks/BAI301_Final_Submission_EXECUTED.ipynb). This is the executed RTX 5070 Ti notebook with its measured output cells preserved, plus non-executable code-assistance attribution comments. [`notebooks/BAI301_Final_Submission_ORIGINAL.ipynb`](notebooks/BAI301_Final_Submission_ORIGINAL.ipynb) is the exact uploaded notebook without any modification; its SHA-256 is listed in [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 
-| Task | Source | Data shown to model | Forecasted future |
-|---|---|---|---|
-| Mackey–Glass | Simulated chaotic delay equation; 50,000 observations | 100 samples = 100 simulated time units | Next 100 samples |
-| Electricity | Real Monash hourly data, 321 customers summed into one 26,304-hour signal | Last 100 hours | Next 100 hours |
+**Problem:** From 100 previously observed scalar values, forecast the next 100 while feeding predictions back to the network. Compare vanilla RNN, LSTM, GRU and ESN under controlled truncation, clipping and feedback policies on Mackey–Glass and an aggregate of 321 hourly electricity customers.
 
-The experiment compares vanilla **RNN, LSTM, GRU** (approximately matched parameter counts), plus a distinct **echo state network (ESN)** with fixed reservoirs and ridge readouts. The ESN is not optimized or timed in the same way as the other three models.
+| Experiment | Number of fitted configurations | Seeds | Evidence |
+|---|---:|---|---|
+| RNN/LSTM/GRU factorial grid | 324 | 42, 123, 2026 | `results/final_executed/all_342_fits_display_export.csv` (with ESN rows) |
+| ESN reservoir-size sweep | 18 | 42, 123, 2026 | Same table |
+| Selected models + direct N-HiTS/PatchTST follow-up | 60 | 42, 123, 2026, 1701, 3255 | `results/final_executed/followup_60_fits_display_export.csv` |
+| Baseline hyperparameter tuning | 20 direct-model trials + original search | Registered in notebook | Notebook cells 12, 14–15 |
 
-## Recorded results, not invented predictions
+**Primary selected 3-seed outcomes:** Mackey–Glass ESN NRMSE **0.0186 ± 0.0031**; electricity GRU **0.3587 ± 0.0339**. The five-seed follow-up gives electricity PatchTST **0.2152 ± 0.0108**, while N-HiTS gives **0.2311 ± 0.0066**. Four of nine original electricity ESN fits have extreme but finite test errors. These are separate from, and supersede for this release, the older Kaggle selected-model numbers.
 
-- **324** factorial RNN/LSTM/GRU runs: 2 datasets × 3 architectures × 3 TBPTT lengths × 2 clipping choices × 3 feedback choices × 3 seeds.
-- **18** ESN runs: 2 datasets × 3 reservoir sizes × 3 seeds.
-- Validation-selected Mackey–Glass ESN: **test NRMSE 0.0208 ± 0.0075** across seeds.
-- Validation-selected electricity GRU: **test NRMSE 0.3318 ± 0.0387** across seeds.
-- **4 of 9 electricity ESN runs** exhibited extremely large *finite* rollout errors. Completion is not stability.
-- Architecture and feedback policy interacted in an exploratory factorial analysis on both tasks. Three seeds and overlapping windows make the statistical evidence provisional.
+### Reproduce the final local notebook
 
-These numbers come from `results/all_runs.csv` and companion selection/analysis CSVs. **No diffusion model or U-Net was trained.** ImageGen created two *conceptual illustrations for the paper*, not the plotted numerical results.
+Requirements: Windows 11, Python 3.12 (original execution Python 3.12.10), PyTorch with CUDA support for an NVIDIA RTX 5070 Ti, Internet access to download Monash Electricity Hourly v3, and enough free disk space. The original run took approximately **2.13 hours**; runtime is hardware-dependent.
 
-## Inspect the completed experiment (no GPU required)
+1. Capture the original environment on the same computer where the experiments were executed: double-click `scripts/capture_environment_windows.bat` from the repository root, or run the commands inside it in the correct notebook environment. Commit the resulting `environment/original-rtx5070ti-pip-freeze.txt` before claiming exact pinned reproducibility.
+2. Open `notebooks/BAI301_Final_Submission_EXECUTED.ipynb` in the Python environment that has PyTorch installed. **Restart Kernel → Run All**. This performs a fresh run and writes `BAI301_fresh_runs/<unique-timestamp>/` containing `tables/`, `figures/`, run records and the machine environment. It does **not** overwrite the preserved original outputs.
+3. For a headless reproducibility check, once Jupyter is installed:
 
-From the repository root:
+   ```powershell
+   python -m jupyter nbconvert --to notebook --execute notebooks/BAI301_Final_Submission_EXECUTED.ipynb --output BAI301_RERUN.ipynb --ExecutePreprocessor.timeout=-1
+   ```
 
-```bash
-python scripts/audit_results.py
-```
+4. Compare the generated result tables to the archived display exports with `python scripts/audit_final_results.py`. Reproducing the numerical results from scratch requires the dataset download and the complete 342+60 fitting program; simply extracting stored PNG outputs is **not** a numerical replication.
 
-This checks the 342 recorded runs and their architecture/seed/status counts using only Python's standard library. `python scripts/check_run_provenance.py` additionally checks the executed notebook and log counts (and, if present, the original Kaggle ZIP checksum). Read `results/SUMMARY.md`, `results/validation_selected_models.csv`, `results/esn_selected_runs.csv`, `results/anova_interactions.csv`, `results/figures/`, and `results/kaggle_output_images/` to inspect detailed findings. Each recorded run's JSON and epoch log is included under `results/reproduction_archive/exp_b8f83540bd67fab5/`.
+The figure-generation calls appear in notebook cells **19–21**; the four primary figures are generated by `protocol_figure`, `feedback_figure`, `esn_figure`, and `horizon_and_five_seed_comparison`; two supplementary figures use the training log and forecast example. Saved figures from the originally executed notebook are available in `results/final_executed/figures/`.
 
-## Reproduce a small run locally
+### Environment and provenance honesty
 
-Use Python 3.10+ (a separate environment is recommended). On Kaggle, PyTorch is preinstalled; locally, install from `requirements.txt`:
+The saved execution reports PyTorch **2.9.1+cu128**, Python **3.12.10**, CUDA **12.8**, SciPy **1.18.1**, and statsmodels **0.15.0** in the course report. The original notebook did **not** retain a full `pip freeze`. Consequently, the supplied `environment/requirements-reported.txt` is a **partial observed-version list**, not an invented exact lockfile. To meet the strict +3 bonus reproducibility condition, capture the full lockfile from the original local environment and test a clean rerun.
 
-```bash
-python -m pip install -r requirements.txt
-python scripts/make_config.py smoke
-python src/experiment_engine.py --config configs/smoke.local.json --mode test
-python src/experiment_engine.py --config configs/smoke.local.json --mode prepare
-python src/experiment_engine.py --config configs/smoke.local.json --mode run --device cpu
-```
+This repository's `results/final_executed/table_snapshots/` contains CSV exports of rendered notebook result tables. Some are human-readable summaries, not raw JSON source records. `all_342_fits_display_export.csv` and `followup_60_fits_display_export.csv` are exact table-display exports (precision as displayed) rather than full-precision raw result logs. The raw CSV/JSON files were written by the original notebook on the RTX computer and should be copied into a separate `results/final_executed/raw_run_archive/` folder when available.
 
-The **smoke** preset uses one *synthetic* dataset, fewer training windows, 2 epochs and 4 configurations so it is **not** a reproduction of the reported full-grid scores. It is a basic check that the system runs. Generated files go into `outputs/`.
+### Papers and presentations
 
-## Reproduce the original experiment on Kaggle
+- `paper/final_course/BAI301_Final_Paper.pdf` — the seven-page IEEE-style **course report**, whose references are on the last page.
+- `paper/final_course/BAI301_PPT.pptx` — the presentation deck.
+- `paper/bonus_nca/` — an **additional** anonymized Springer Nature *Neural Computing and Applications* working manuscript with 14-source research synthesis and the same measured experiment results. A separate editor-only title page is included in its Overleaf project; do not upload it with anonymous reviewer files.
 
-Start by viewing `notebooks/BAI301_Kaggle_T4x2_EXECUTED.ipynb`, which contains the actual executed Kaggle outputs. To reproduce cleanly, use `notebooks/BAI301_Kaggle_T4x2_FULL.ipynb` (same cell source without outputs); its companion `notebooks/BAI301_Kaggle_QUICKSTART.ipynb` provides setup instructions. Select **2×T4 GPUs**, enable Internet for the Monash/Zenodo electricity download, run all cells, and download results. The notebook contains both experiment and analysis scripts.
+**Limitations:** The data contain one synthetic and one real aggregated signal. The three-seed factorial analysis is exploratory and does not establish broad generalization. N-HiTS and PatchTST are independently tuned published strong baselines, but no peer-reviewed leaderboard establishes either as the **unique strongest method** on this derived 100-to-100 aggregate task. ESN and neural fitting workloads are not equivalent. More experiments and independent validation would be required for a serious journal submission.
 
-The equivalent **full** CLI steps are below. This may take considerable GPU time and must complete before creating the report:
+### Historical Kaggle study
 
-```bash
-python scripts/make_config.py full
-python src/experiment_engine.py --config configs/full.local.json --mode test
-python src/experiment_engine.py --config configs/full.local.json --mode prepare
-python src/experiment_engine.py --config configs/full.local.json --mode tune --device cuda:0
-python src/experiment_engine.py --config configs/full.local.json --mode run --device cuda:0
-python src/analysis_report.py --config configs/full.local.json
-python scripts/plot_data_explainer.py --config configs/full.local.json
-```
+The preexisting repo files under `results/`, `src/`, `configs/`, and `notebooks/BAI301_Kaggle_T4x2_EXECUTED.ipynb` belong to the **earlier dual-T4 study** (selected MG ESN NRMSE ~0.0208 and electricity GRU ~0.3318). Those results are retained for provenance but do **not** replace the local RTX 5070 Ti measurements above. Do not delete or silently relabel the historical experiments.
 
-The CLI sequence above is a **single-worker** option; the supplied notebook is the authoritative dual-T4 workflow. If working offline, supply a manually downloaded `electricity_hourly_dataset.zip` path by setting `ELECTRICITY_ZIP` in the generated full config. `configs/full_original.json` records the settings of the archived run (including its original Kaggle output path); the helper rewrites only paths and, for smoke mode, shrinks the workload.
+### AI and external-source disclosure
 
-## Repository guide
-
-| Path | Contents |
-|---|---|
-| `paper/` | Elsevier-style two-column research working draft, BibTeX and three measured plots plus two conceptual images |
-| `notebooks/` | Exact executed notebook **with outputs**, matching clean-source notebook and quickstart |
-| `src/experiment_engine.py` | **Exact file from the uploaded Kaggle `results (11).zip`** |
-| `src/analysis_report.py` | **Exact analysis file from the uploaded Kaggle export** |
-| `scripts/` | Config creator, results audit, numerical data visualizer, notebook source extractor |
-| `configs/full_original.json` | Archived experimental configuration |
-| `results/` | Original 342-run CSVs, selected results, ANOVA, figures, 13 Kaggle output images, four worker `.log` files, environment info and JSON logs |
-| `local_only/` | Original 29 MB Kaggle ZIP retained in downloadable archive; excluded from `git add .` by `.gitignore` |
-
-See [DATA_PROVENANCE.md](DATA_PROVENANCE.md) for data sourcing, [ACTUAL_RUN_PROVENANCE.md](ACTUAL_RUN_PROVENANCE.md) for byte-level matching and [REPRODUCIBILITY_NOTES.md](REPRODUCIBILITY_NOTES.md) for verified vs unverified checks.
-
-## Important research limitations
-
-1. Mackey–Glass is a **simulated benchmark**; the electricity task is only **one real aggregated signal**. The study does not establish general superiority across real-world forecasting datasets.
-2. ESNs use different training targets and CPU fitting, so direct ESN-vs-GPU fitting speed/memory rankings are not defensible.
-3. Selection uses validation, but some analysis explores many models/policies; three seeds are not independent experimental datasets.
-4. `paper/` is a **journal-styled working draft**, not yet journal-submission ready. Coauthors must approve it, and more independent real datasets and stronger analysis would be needed for a credible journal claim.
-
-## Publish on GitHub
-
-This ZIP is **GitHub-ready but not yet published**. After checking author details, licensing and private data:
-
-```bash
-git init
-git add .
-git commit -m "Release reproducible BAI301 recurrent forecasting study"
-```
-
-Then create a repository under your account and follow [WINDOWS_GITHUB_PUSH.md](WINDOWS_GITHUB_PUSH.md) to add a remote and push. **No explicit repository license has been granted here**; choose one together with your coauthor before making it public. Do not force-add `local_only/` or redistribute the downloaded electricity archive until its dataset terms have been checked.
+The authors used OpenAI ChatGPT/Codex for assistance with parts of the code, plotting and drafting. The attribution is included in the notebook code and papers. The datasets, methods and published baseline algorithms are cited. Authors remain responsible for independently verifying the content.
